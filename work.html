@@ -22,15 +22,35 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" class="work-page">
     <div class="page-banner">
-      <div class="wrap">
-        <h1>My Work</h1>
-        <nav class="category-nav" aria-label="Work categories">
-          <a href="#film">Film</a>
-          <a href="#ux">UX/UI</a>
-          <a href="#posters">Posters</a>
-        </nav>
+      <div class="wrap work-banner-layout">
+        <div>
+          <h1>My Work</h1>
+          <nav class="category-nav" aria-label="Work categories">
+            <a href="#film">Film</a>
+            <a href="#ux">UX/UI</a>
+            <a href="#posters">Posters</a>
+          </nav>
+        </div>
+
+        <div class="category-art" aria-hidden="true">
+          <div class="category-art-panel category-art-film">
+            <span>Film</span>
+          </div>
+
+          <div class="category-art-panel category-art-ux">
+            <div class="interface-grid">
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <span>UX/UI</span>
+          </div>
+
+          <div class="category-art-panel category-art-posters">
+            <b>P</b>
+            <span>Posters</span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -69,8 +89,7 @@
         </div>
 
         <ul class="gallery" id="ux-cards">
-          <!-- Replace this placeholder with a project card. Use the Film
-               card above as the template for the link, image, and caption. -->
+          <!-- Replace this placeholder with a UX/UI project card. -->
           <li class="gallery-item empty-card">
             <span class="sr-only">UX/UI projects will be added here.</span>
           </li>
