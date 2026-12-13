@@ -302,8 +302,36 @@ p + p { margin-top: 1rem; }
 }
 
 .empty-card {
+  --frame-accent: var(--purple);
+  position: relative;
+  isolation: isolate;
   aspect-ratio: 16 / 10;
-  border: 1px dashed var(--rule);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 5px 5px 0 var(--frame-accent), 6px 6px 0 var(--ink);
+}
+
+#posters .empty-card { --frame-accent: var(--lime); }
+
+.empty-card::before {
+  content: "";
+  position: absolute;
+  inset: .7rem;
+  border: 1px solid var(--rule);
+  pointer-events: none;
+}
+
+.empty-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2rem;
+  height: 2rem;
+  border-bottom: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+  background: var(--frame-accent);
+  pointer-events: none;
 }
 
 .rain-art {
