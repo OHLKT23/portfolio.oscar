@@ -1,0 +1,224 @@
+/* Shared decoration */
+:root {
+  --decor-dot: rgb(72 46 124 / 26%);
+  --decor-line: rgb(72 46 124 / 32%);
+  --decor-grid: radial-gradient(
+    circle,
+    var(--decor-dot) 1px,
+    transparent 1.5px
+  );
+  --decor-spacing: 12px;
+}
+
+/* Home: a dotted backing and alignment line around the portrait area. */
+.home-grid {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-grid > :first-child {
+  position: relative;
+  padding-top: 1rem;
+}
+
+.home-grid > :first-child::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(8rem, 35%);
+  border-top: 1px solid var(--decor-line);
+}
+
+.home-grid::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 14%;
+  right: -.65rem;
+  bottom: 11%;
+  width: 32%;
+  background-image: var(--decor-grid);
+  background-size: var(--decor-spacing) var(--decor-spacing);
+  pointer-events: none;
+  transition: transform .25s ease;
+}
+
+.home-grid::after {
+  content: "";
+  position: absolute;
+  top: 15%;
+  right: -.65rem;
+  width: .85rem;
+  height: .85rem;
+  border-top: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  background: var(--lime);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .home-grid:has(.portrait:hover)::before {
+    transform: translate(.3rem, .35rem);
+  }
+}
+
+/* My Work: keep the frame visible and show a composite at rest. */
+.work-page .category-art {
+  opacity: 1;
+  background: var(--purple);
+  height: auto;
+  aspect-ratio: 1;
+  margin-top: 0;
+}
+
+.work-page .category-art::before,
+.work-page .category-art::after {
+  position: absolute;
+  opacity: calc(
+    1 - var(--film-preview, 0)
+      - var(--ux-preview, 0)
+      - var(--posters-preview, 0)
+  );
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+
+/* The default composition uses a dotted grid, rain, and interface lines. */
+.work-page .category-art::before {
+  content: "";
+  inset: 0;
+  background-image:
+    linear-gradient(var(--decor-line), var(--decor-line)),
+    linear-gradient(var(--decor-line), var(--decor-line)),
+    linear-gradient(var(--decor-line), var(--decor-line)),
+    var(--decor-grid),
+    repeating-linear-gradient(
+      118deg,
+      transparent 0 23px,
+      rgb(72 46 124 / 17%) 23px 24px,
+      transparent 24px 38px
+    );
+  background-size:
+    76% 1px,
+    1px 68%,
+    76% 1px,
+    var(--decor-spacing) var(--decor-spacing),
+    100% 100%;
+  background-position:
+    center 24%,
+    28% center,
+    center 76%,
+    center,
+    center;
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    repeat,
+    no-repeat;
+}
+
+.work-page .category-art::after {
+  content: "P";
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font: italic 800 clamp(6rem, 13vw, 11rem)/1 Georgia, serif;
+  text-shadow: 4px 4px 0 var(--lime);
+}
+
+/* Repeat the same decoration beside each single-card gallery. */
+.work-category {
+  position: relative;
+  isolation: isolate;
+}
+
+.work-category:has(.gallery > :only-child)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 34%;
+  right: 0;
+  bottom: 15%;
+  width: min(38%, 22rem);
+  background-image: var(--decor-grid), var(--section-pattern);
+  background-size: var(--decor-spacing) var(--decor-spacing), auto;
+  opacity: .55;
+  mask-image: linear-gradient(to right, transparent, black 70%);
+  pointer-events: none;
+}
+
+.work-category:has(.gallery > :only-child)::after {
+  content: "";
+  position: absolute;
+  top: 34%;
+  right: 0;
+  width: .85rem;
+  height: .85rem;
+  border-top: 1px solid var(--decor-line);
+  border-right: 1px solid var(--decor-line);
+  background: var(--lime);
+  pointer-events: none;
+}
+
+#film {
+  --section-pattern: repeating-linear-gradient(
+    118deg, transparent 0 22px, var(--decor-line) 22px 23px
+  );
+}
+
+#ux {
+  --section-pattern: repeating-linear-gradient(
+    90deg, transparent 0 35px, var(--decor-line) 35px 36px
+  );
+}
+
+#posters {
+  --section-pattern: repeating-linear-gradient(
+    0deg, transparent 0 35px, var(--decor-line) 35px 36px
+  );
+}
+
+@media (max-width: 45rem) {
+  .home-grid::before {
+    top: auto;
+    right: -.4rem;
+    bottom: 2rem;
+    width: 38%;
+    height: 8rem;
+  }
+
+  .home-grid::after { display: none; }
+
+  .work-page .work-banner-layout:has(.category-art) {
+    row-gap: 1.25rem;
+  }
+
+  .work-page .category-art,
+  .work-page:has(.category-nav a:focus-visible) .category-art {
+    height: 8rem;
+    margin-top: 0;
+    aspect-ratio: auto;
+  }
+
+  .work-page .category-art::after { font-size: 6rem; }
+
+  .work-category:has(.gallery > :only-child)::before,
+  .work-category:has(.gallery > :only-child)::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-grid::before,
+  .work-page .category-art::before,
+  .work-page .category-art::after {
+    transition: none;
+  }
+
+  .home-grid:has(.portrait:hover)::before {
+    transform: none;
+  }
+}
