@@ -6,7 +6,6 @@
   <meta name="description" content="Can you hear that? An IAT 344 short film about the sounds of the St. George Rainway.">
   <title>Can you hear that? | Oscar Ho</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,8 +42,14 @@
               </div>
               <div class="rain-control">
                 <label for="rain">Shift the rain</label>
-                <input id="rain" type="range" min="0" max="100" value="20"
-                  aria-describedby="rain-caption">
+                <input
+                  id="rain"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="20"
+                  aria-describedby="rain-caption"
+                >
               </div>
               <figcaption id="rain-caption">Interactive cover artwork inspired by the Rainway.</figcaption>
             </figure>
@@ -135,5 +140,22 @@
     <a href="work.html#film">Back to Film</a>
     <a href="#main">Back to top</a>
   </footer>
+
+  <script>
+    const rainSlider = document.getElementById('rain');
+    const rainPoster = document.getElementById('rain-poster');
+
+    function updateRainCover() {
+      const amount = rainSlider.valueAsNumber / 100;
+
+      rainPoster.style.setProperty('--shift', `${-28 + amount * 56}%`);
+      rainPoster.style.setProperty('--angle', `${-55 + amount * 110}deg`);
+      rainPoster.style.setProperty('--light', `${0.15 + amount * 0.75}`);
+    }
+
+    rainSlider.addEventListener('input', updateRainCover);
+    rainSlider.addEventListener('change', updateRainCover);
+    updateRainCover();
+  </script>
 </body>
 </html>
