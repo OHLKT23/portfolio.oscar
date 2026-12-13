@@ -501,3 +501,205 @@ figcaption {
   .project-card:hover,
   .project-card:focus-visible { transform: none; }
 }
+
+/* My Work category artwork */
+.work-page {
+  --film-preview: 1;
+  --ux-preview: 0;
+  --posters-preview: 0;
+}
+
+.work-banner-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.category-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  box-shadow: 7px 7px 0 var(--lime), 8px 8px 0 var(--ink);
+}
+
+.category-art-panel {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  overflow: hidden;
+  transition: opacity .25s ease;
+}
+
+.category-art-panel span {
+  z-index: 1;
+  padding: .1rem .45rem;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: .875rem;
+  font-weight: 750;
+}
+
+.category-art-film {
+  opacity: var(--film-preview);
+  background: var(--ink);
+}
+
+.category-art-film::before {
+  content: "";
+  position: absolute;
+  inset: -65%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 19px,
+    var(--purple) 20px 21px,
+    transparent 22px 38px
+  );
+  opacity: .75;
+  transform: rotate(-27deg);
+}
+
+/* A short drift on hover keeps the artwork still when nobody is using it. */
+.category-art:hover .category-art-film::before {
+  animation: category-rain-drift .85s ease-out;
+}
+
+@keyframes category-rain-drift {
+  from { transform: rotate(-27deg) translateX(-38px); }
+  to { transform: rotate(-27deg); }
+}
+
+.category-art-ux {
+  opacity: var(--ux-preview);
+  background: var(--purple);
+}
+
+.interface-grid {
+  position: absolute;
+  inset: 16% 15% 26%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: .6fr 1fr;
+  gap: .4rem;
+  transform: translateY(calc(16px * (1 - var(--ux-preview))));
+  transition: transform .35s ease;
+}
+
+.interface-grid i {
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.interface-grid i:first-child {
+  grid-column: 1 / -1;
+  background: var(--lime);
+}
+
+.category-art-posters {
+  opacity: var(--posters-preview);
+  background: var(--lime);
+}
+
+.category-art-posters::before {
+  content: "";
+  position: absolute;
+  top: 12%;
+  right: 9%;
+  width: 48%;
+  aspect-ratio: 1;
+  background: var(--purple);
+  transform: rotate(14deg);
+}
+
+.category-art-posters b {
+  position: absolute;
+  top: 46%;
+  left: 46%;
+  color: var(--ink);
+  font: italic 800 clamp(6rem, 14vw, 12rem)/.8 Georgia, serif;
+  transform: translate(-50%, -50%)
+    rotate(calc(-10deg + (1 - var(--posters-preview)) * 22deg));
+  transition: transform .35s ease;
+}
+
+/* Keep the chosen artwork when a category is opened via its link. */
+.work-page:has(#ux:target) {
+  --film-preview: 0;
+  --ux-preview: 1;
+}
+
+.work-page:has(#posters:target) {
+  --film-preview: 0;
+  --posters-preview: 1;
+}
+
+/* Keyboard focus previews a category before opening it. */
+.work-page:has(.category-nav a[href="#film"]:focus-visible) {
+  --film-preview: 1;
+  --ux-preview: 0;
+  --posters-preview: 0;
+}
+
+.work-page:has(.category-nav a[href="#ux"]:focus-visible) {
+  --film-preview: 0;
+  --ux-preview: 1;
+  --posters-preview: 0;
+}
+
+.work-page:has(.category-nav a[href="#posters"]:focus-visible) {
+  --film-preview: 0;
+  --ux-preview: 0;
+  --posters-preview: 1;
+}
+
+@media (hover: hover) {
+  .work-page:has(.category-nav a[href="#film"]:hover) {
+    --film-preview: 1;
+    --ux-preview: 0;
+    --posters-preview: 0;
+  }
+
+  .work-page:has(.category-nav a[href="#ux"]:hover) {
+    --film-preview: 0;
+    --ux-preview: 1;
+    --posters-preview: 0;
+  }
+
+  .work-page:has(.category-nav a[href="#posters"]:hover) {
+    --film-preview: 0;
+    --ux-preview: 0;
+    --posters-preview: 1;
+  }
+}
+
+@media (max-width: 45rem) {
+  .work-banner-layout { grid-template-columns: minmax(0, 1fr); }
+
+  .category-art {
+    aspect-ratio: auto;
+    height: 8rem;
+  }
+
+  .interface-grid { inset: 12% 12% 32% 40%; }
+
+  .category-art-posters b {
+    left: 68%;
+    font-size: 7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-art-panel,
+  .interface-grid,
+  .category-art-posters b { transition: none; }
+
+  .category-art:hover .category-art-film::before { animation: none; }
+}
